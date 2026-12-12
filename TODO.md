@@ -34,3 +34,7 @@ Implementation steps. Mark complete as finished.
 
 - [x] 21. Collapsible feature cards via native <details>/<summary> accordion, collapsed by default, with chevron indicator
 - [x] 22. Remove automatic window.print() call from printer mode (styles-only apply)
+
+## Project setup (v5)
+
+- [x] 23. Initialize git repo (main branch), add .gitignore + .gitattributes, initial commit
