@@ -44,3 +44,7 @@ Implementation steps. Mark complete as finished.
 - [x] 24. Cookies: "Copy table" button copies the Netscape cookie table to clipboard
 - [x] 25. Printer-friendly: rename buttons to "Enter mode" / "Exit mode", drop style wording
 - [x] 26. Printer-friendly: add "Print…" button that opens the print dialog (auto-applies mode first)
+
+## Feedback round 4 (v7)
+
+- [x] 27. Cookies: auto-populate the list on panel load (quiet placeholder on restricted pages)

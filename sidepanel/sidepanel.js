@@ -257,6 +257,26 @@ async function refreshCookieList() {
   return cookies.length;
 }
 
+function showCookieListPlaceholder(message) {
+  const list = $("cookies-list");
+  list.textContent = "";
+  const p = document.createElement("p");
+  p.className = "muted text-xs";
+  p.textContent = message;
+  list.appendChild(p);
+}
+
+// Populate the cookie list when the panel opens, without surfacing errors
+// (restricted pages just get a quiet placeholder instead of a status message).
+async function initialCookieCheck() {
+  try {
+    const { cookies } = await getCookiesForTab();
+    renderCookies(cookies);
+  } catch {
+    showCookieListPlaceholder("Cookies are not available on this page.");
+  }
+}
+
 const refreshCookies = wrapErrors(async () => {
   const n = await refreshCookieList();
   setStatus(`Loaded ${n} cookie(s) for this site.`, "ok");
@@ -673,4 +693,5 @@ function wire() {
 document.addEventListener("DOMContentLoaded", () => {
   wire();
   rehydrateTimer();
+  initialCookieCheck();
 });
