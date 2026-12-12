@@ -1,0 +1,7 @@
+# Normalize line endings: LF in the repo, checkout as-is
+* text=auto eol=lf
+
+# Binary files
+*.png binary
+*.crx binary
+*.zip binary

@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Toolbox",
+  "version": "1.0.0",
+  "description": "Tab lists, cookie tools, full-page screenshots & PDFs, printer-friendly view, auto-refresh timer, and cache-clearing reloads — in one side panel.",
+  "permissions": [
+    "tabs",
+    "sidePanel",
+    "cookies",
+    "downloads",
+    "scripting",
+    "debugger",
+    "alarms",
+    "storage",
+    "browsingData"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_title": "Open Browser Toolbox",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

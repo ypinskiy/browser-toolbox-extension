@@ -1,0 +1,156 @@
+/* Browser Toolbox — printer-friendly rendering.
+   Injected into the page via chrome.scripting.insertCSS (USER origin).
+   Goal: mostly-text, portrait, no side menus/nav/ads, minimal images/icons. */
+
+/* ---------- Page setup: portrait, printable colors ---------- */
+
+@page {
+  size: A4 portrait;
+  margin: 18mm 16mm;
+}
+
+html {
+  background: #fff !important;
+}
+
+body {
+  background: #fff !important;
+  color: #000 !important;
+  max-width: 100% !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  line-height: 1.5 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Kill fixed/sticky positioning so content flows on paper */
+* {
+  position: static !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Let wide/scrolling layouts reflow instead of clipping */
+html, body {
+  overflow: visible !important;
+}
+
+img, video, canvas, svg, embed, object, iframe, table {
+  max-width: 100% !important;
+}
+
+/* ---------- Remove chrome: nav, sidebars, menus, ads, forms ---------- */
+
+nav,
+aside,
+footer,
+header[role="banner"],
+[role="navigation"],
+[role="banner"],
+[role="complementary"],
+[role="search"],
+[aria-label*="menu" i],
+[aria-label*="sidebar" i],
+[aria-label*="social" i],
+[class*="sidebar" i],
+[class*="side-nav" i],
+[class*="sidenav" i],
+[class*="menu" i]:not(menu),
+[class*="navbar" i],
+[class*="nav-bar" i],
+[id*="sidebar" i],
+[id*="sidenav" i],
+[id*="menu" i],
+[class*="advert" i],
+[class*="adsbygoogle" i],
+[id*="ad-" i],
+[class^="ad-"],
+[class*="-ad-"],
+[class*="popup" i],
+[class*="modal" i],
+[class*="cookie" i],
+[class*="newsletter" i],
+[class*="share" i],
+[class*="social" i],
+iframe,
+button,
+form,
+input,
+select,
+textarea,
+noscript {
+  display: none !important;
+}
+
+/* Only hide <header> when it looks like site chrome (has nav-ish content
+   or is tall); keep simple article headers as plain text. */
+header {
+  display: block !important;
+}
+
+/* ---------- Minimal images & icons ---------- */
+
+/* Hide inline icons/SVGs entirely */
+svg,
+[role="img"],
+[class*="icon" i]:not(svg),
+i[class*="fa" i],
+.material-icons,
+.material-symbols-outlined {
+  display: none !important;
+}
+
+/* Hide tiny images (avatars, badges, spacers, tracking pixels) */
+img {
+  display: inline-block !important;
+  filter: grayscale(60%) contrast(0.9);
+  break-inside: avoid;
+}
+
+img[width="0"], img[height="0"],
+img[src*="pixel"], img[src*="tracker"], img[src*="spacer"],
+img[src^="data:image/svg"],
+img[style*="width: 1"], img[style*="width:1"] {
+  display: none !important;
+}
+
+/* Content figures: keep, but constrained and de-emphasized */
+figure {
+  break-inside: avoid;
+  margin: 8px 0 !important;
+}
+
+img[srcset] {
+  max-width: 100% !important;
+}
+
+/* ---------- Text hygiene ---------- */
+
+a {
+  color: #000 !important;
+  text-decoration: underline !important;
+}
+
+a[href^="#"] {
+  text-decoration: none !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #000 !important;
+  break-after: avoid;
+}
+
+p, li {
+  orphans: 3;
+  widows: 3;
+}
+
+/* Show link targets after links for reference */
+@media print {
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #444;
+    word-break: break-all;
+  }
+}

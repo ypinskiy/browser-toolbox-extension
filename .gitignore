@@ -1,0 +1,14 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node (icon generator has no dependencies, but guard anyway)
+node_modules/
+
+# Packaged extension artifacts
+*.crx
+*.pem
+*.zip
