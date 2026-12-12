@@ -90,7 +90,8 @@ browser-toolbox-extension/
 ### 4. Export cookies to Netscape cookie format
 - Serializes the current tab's cookies to the Netscape `cookies.txt` table format:
   `domain \t includeSubdomains(TRUE/FALSE) \t path \t secure \t expiration \t name \t value`
-  with the standard header comment lines. Downloaded as a `.txt` file.
+  with the standard header comment lines. Downloaded as a `.txt` file, or copied
+  straight to the clipboard with the "Copy table" button.
 
 ### 5. Full-page screenshot / PDF of the current tab
 - **Screenshot**: attaches `chrome.debugger` to the active tab, runs
@@ -108,8 +109,10 @@ browser-toolbox-extension/
     sidebars/menus/ads (heuristic class/id selectors), `iframe`, `svg`, `button`,
     `form`, and small icon-sized images.
   - Content images constrained to page width and de-emphasized.
-- Application is styles-only: no automatic print dialog. The user prints or saves as
-  PDF from the browser menu when ready. A toggle button removes the styles.
+- The mode is toggled with **Enter mode** / **Exit mode** buttons. Entering applies the
+  styles only (no automatic dialog); a separate **Print…** button opens the print dialog
+  (auto-entering the mode first if needed), and the user can also print from the browser
+  menu.
 
 ### 7. Auto-refresh timer
 - Inputs for **minutes** and **seconds**, plus Start/Stop.

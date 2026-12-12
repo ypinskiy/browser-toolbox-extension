@@ -38,3 +38,9 @@ Implementation steps. Mark complete as finished.
 ## Project setup (v5)
 
 - [x] 23. Initialize git repo (main branch), add .gitignore + .gitattributes, initial commit
+
+## Feedback round 3 (v6)
+
+- [x] 24. Cookies: "Copy table" button copies the Netscape cookie table to clipboard
+- [x] 25. Printer-friendly: rename buttons to "Enter mode" / "Exit mode", drop style wording
+- [x] 26. Printer-friendly: add "Print…" button that opens the print dialog (auto-applies mode first)
